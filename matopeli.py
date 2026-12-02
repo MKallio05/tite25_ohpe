@@ -78,18 +78,19 @@ class SnakeGame(QGraphicsView):
         self.snake.insert(0, new_head)
 
         if new_head == self.food:
-
+    
             self.score += 1
             self.food = self.spawn_food()
 
-    # Vaikeustason nostaminen
-        if self.score == self.level_limit:
-            self.level_limit += 5
-            self.timer_delay *= 0.9
-            self.timer.setInterval(int(self.timer_delay))
+            if self.score == self.level_limit:
+                self.level_limit += 5
+                self.timer_delay *= 0.9
+                self.timer.setInterval(self.timer_delay)
 
+            
         else:
             self.snake.pop()
+
 
 
         self.print_game()
@@ -120,14 +121,15 @@ class SnakeGame(QGraphicsView):
     def start_game(self):
         # for score calculation
         self.score = 0
+        self.level_limit = 5
+        self.timer_delay = 300
         self.direction = Qt.Key_Right
         self.snake = [(5, 5), (5, 6), (5, 7)]
         self.timer.start(self.timer_delay)
         self.food = self.spawn_food()
 
             # for levels
-        self.level_limit = 5
-        self.timer_delay = 300
+        
 
         
 
