@@ -54,8 +54,12 @@ class SnakeGame(QGraphicsView):
             return
 
         self.snake.insert(0, new_head)
-        
-        self.snake.pop()
+
+        if new_head == self.food:
+            self.score += 1
+            self.food = self.spawn_food()
+        else:
+            self.snake.pop()
 
         self.print_game()
 
