@@ -27,6 +27,14 @@ class SnakeGame(QGraphicsView):
 
     def keyPressEvent(self, event):
         key = event.key()
+        
+        if not self.game_started:
+            if key == event.key():
+                self.game_started = True
+                self.scene().clear()
+                self.start_game()
+                return
+        
         if key in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down):
             # päivitetään suunta vain jos se ei ole vastakkainen valitulle suunnalle
             if key == Qt.Key_Left and self.direction != Qt.Key_Right:
@@ -38,11 +46,7 @@ class SnakeGame(QGraphicsView):
             elif key == Qt.Key_Down and self.direction != Qt.Key_Up:
                 self.direction = key
         # starting game by button
-        if not self.game_started:
-            if key == event.key():
-                self.game_started = True
-                self.scene().clear()
-                self.start_game()
+        
 
 
     def spawn_food(self):
@@ -68,8 +72,9 @@ class SnakeGame(QGraphicsView):
         # board limits
         if new_head in self.snake or not (0 <= new_head[0] < GRID_WIDTH) or not (0 <= new_head[1] < GRID_HEIGHT):
             self.timer.stop()
+            self.game_started = False
             # Game over text
-            game_over_text = self.scene().addText("Game Over", QFont("Arial", 24))
+            game_over_text = self.scene().addText("Game Over - Press any key to restart", QFont("Arial", 16))
             text_width = game_over_text.boundingRect().width()
             text_x = (self.width() - text_width) / 2
             game_over_text.setPos(text_x, GRID_HEIGHT * CELL_SIZE / 2)
