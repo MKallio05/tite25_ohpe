@@ -56,6 +56,7 @@ class SnakeGame(QGraphicsView):
         self.snake.insert(0, new_head)
 
         if new_head == self.food:
+    
             self.score += 1
             self.food = self.spawn_food()
         else:
@@ -65,12 +66,15 @@ class SnakeGame(QGraphicsView):
 
     def print_game(self):
         self.scene().clear()
+        self.scene().addText(f"Score: {self.score}", QFont("Arial", 12)) 
 
         for segment in self.snake:
             x, y = segment
             self.scene().addRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE, QPen(Qt.black), QBrush(Qt.black))
         
     def start_game(self):
+        # for score calculation
+        self.score = 0
         self.direction = Qt.Key_Right
         self.snake = [(5, 5), (5, 6), (5, 7)]
         self.timer.start(300)
